@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inteligentny dom – pomysły</title>
+<meta name="claude:search" content="Prosta lista ciekawych rozwiązań inteligentnego domu opartego o Home Assistant, po polsku z krótkim tłumaczeniem na rosyjski. Białe tło, karty z opisem i przykładem ułożone w kolumnach, czytelne na telefonie. Katalog pomysłów dla klienta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:#fff;color:#16181d;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:40px 0 20px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 12px}
+header p{max-width:70ch;margin:0 0 6px;color:#3c434b}
+.ru{color:#6b747d;font-style:italic}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #e4e7ea;z-index:2}
+nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);max-width:1240px;margin:0 auto}
+nav a{flex:none;color:#0f4c5c;text-decoration:none;border:1px solid #d5dde0;border-radius:18px;padding:8px 14px;font-size:15px;white-space:nowrap}
+nav a:focus-visible{outline:3px solid #0f4c5c;outline-offset:2px}
+section{padding:32px 0 8px}
+h2{font-size:26px;margin:0}
+section>.ru{margin:2px 0 4px}
+section>p.d{margin:0 0 16px;color:#3c434b;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{border:1px solid #e4e7ea;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+h3{font-size:18px;margin:0;line-height:1.25}
+.card .tr{margin:-4px 0 0;font-size:14px}
+.card p{margin:0}
+.ex{font-size:15px;background:#f4f7f8;border-radius:8px;padding:8px 10px}
+.ex b{font-weight:600}
+.card .ru:last-child{font-size:14px}
+footer{padding:32px 0 48px;color:#3c434b}
+footer p{max-width:75ch}
+@media(max-width:600px){header{padding-top:24px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap"><header>
+ <h1>Inteligentny dom: pomysły do rozważenia</h1>
+ <p>Kamery, domofon, rolety i garaż są już w planie. Poniżej znajdziesz dodatkowe pomysły, które sprawiają, że dom sam reaguje, przypomina, chroni i oszczędza. Napisz, co Ci się podoba. Każdą rzecz można dodać teraz albo później.</p>
+ <p class="ru">Камеры, домофон, рольставни и гараж уже в плане. Ниже — дополнительные идеи. Напишите, что вам нравится: всё можно добавить сейчас или позже.</p>
+</header></div>
+<nav aria-label="Kategorie"><div class="scroll" id="nav"></div></nav>
+<main class="wrap" id="list"></main>
+<div class="wrap"><footer>
+ <p>Wszystko działa w jednej aplikacji, na tablecie i w telefonie. System pracuje lokalnie w domu, więc większość funkcji działa także bez internetu, a nagrania i dane nie wychodzą do obcej chmury. Większość pomysłów to małe czujniki bezprzewodowe lub ustawienia w oprogramowaniu, bez kucia ścian.</p>
+ <p class="ru">Всё работает в одном приложении, локально в доме, даже без интернета. Большинство идей — это беспроводные датчики или настройки, без ремонта.</p>
+</footer></div>
+<script>
+{
+const C=[
+ {id:'obecnosc',n:'Dom, który wie, że jesteś',r:'Дом, который знает, что вы дома',d:'Zamiast zwykłych czujników ruchu, które gaszą światło, gdy siedzisz nieruchomo, dom naprawdę „widzi”, gdzie są domownicy.',o:[
+  {id:'mmwave',i:'radar',t:'Czujnik obecności (radar)',tr:'Датчик присутствия (радар)',b:'Czujnik radarowy wyczuwa nawet oddech, więc wie, że ktoś czyta na kanapie albo siedzi w toalecie. Światło nie zgaśnie Ci nad książką, a gdy wyjdziesz, pokój sam się wyłączy. Potrafi też rozróżnić strefy w jednym pokoju, np. kanapę i biurko.',e:'Siadasz z książką na kanapie: zapala się lampa przy kanapie. Wstajesz i wychodzisz: po minucie salon gaśnie.',ru:'Свет не погаснет, когда вы сидите неподвижно, и сам выключится, когда выйдете.',g:['Wi-Fi / Zigbee','bezprzewodowe']},
+  {id:'pokoj',i:'pin',t:'Dom wie, w którym pokoju jesteś',tr:'Дом знает, в какой вы комнате',b:'Telefon lub zegarek jest rozpoznawany przez małe nadajniki w pokojach. Dzięki temu dom wie nie tylko, że ktoś jest w domu, ale kto i gdzie. Muzyka może „iść” za Tobą, a powiadomienie pojawi się na głośniku w pokoju, w którym akurat jesteś.',e:'Przechodzisz z kuchni do salonu, a muzyka przenosi się razem z Tobą.',ru:'Музыка и уведомления «следуют» за вами из комнаты в комнату.',g:['Bluetooth','oprogramowanie']},
+  {id:'powitanie',i:'door',t:'Powitanie po powrocie',tr:'Встреча при возвращении',b:'Dom wie, że się zbliżasz (telefon w strefie domu). Po zmroku zapala światło przy wejściu i w holu, latem wcześniej włącza klimatyzację, zimą podnosi temperaturę.',e:'Wracasz zimą o 18:00: podjazd oświetlony, w holu jasno, w salonie już ciepło.',ru:'Когда вы подъезжаете, дом включает свет и готовит комфортную температуру.',g:['oprogramowanie','telefon']},
+  {id:'wyjscie',i:'lock',t:'Kontrola przy wyjściu',tr:'Проверка при выходе',b:'Gdy ostatnia osoba wychodzi z domu, system sam sprawdza, czy wszystko jest w porządku: okna, światła, żelazko, garaż. Jeśli coś zostało, dostajesz jedno konkretne powiadomienie z przyciskiem „wyłącz”.',e:'Odjeżdżasz, a telefon pisze: „Okno w łazience otwarte, światło w pokoju 2 włączone. Wyłączyć światło?”',ru:'Когда все ушли, дом проверит окна, свет и гараж и напомнит, если что-то не так.',g:['oprogramowanie','czujniki okien']}
+ ]},
+ {id:'ai',n:'Kamery, które rozumieją',r:'Камеры, которые понимают',d:'Kamery są już w planie. Te pomysły dodają im „mózg”: lokalną sztuczną inteligencję, która działa w domu, bez wysyłania obrazu do chmury.',o:[
+  {id:'twarze',i:'face',t:'Rozpoznawanie znajomych twarzy',tr:'Распознавание знакомых лиц',b:'System uczy się twarzy domowników i bliskich. Zamiast powiadomienia „ktoś przy furtce” dostajesz „Babcia przy furtce”. Obcą osobę kręcącą się nocą wyróżni osobno.',e:'Dzwoni domofon, a tablet od razu pokazuje: „To sąsiad Tomek” i przycisk „Otwórz”.',ru:'Вместо «кто-то у калитки» — «Бабушка у калитки». Незнакомцев ночью выделит отдельно.',g:['AI lokalnie']},
+  {id:'tablice',i:'car',t:'Brama otwiera się przed Twoim autem',tr:'Ворота открываются перед вашей машиной',b:'Kamera przy wjeździe odczytuje tablicę rejestracyjną. Jeśli to auto domownika, brama i garaż otwierają się same, a gdy jedzie ktoś obcy, dostajesz zdjęcie.',e:'Podjeżdżasz w deszczu: brama już się otwiera, garaż też, a w garażu zapala się światło.',ru:'Камера узнаёт номер вашей машины, и ворота с гаражом открываются сами.',g:['AI lokalnie','napęd bramy']},
+  {id:'paczka',i:'box',t:'Wykrywanie paczki',tr:'Обнаружение посылки',b:'Kamera zauważa, że kurier zostawił paczkę przy furtce, i przypomina o niej, dopóki ktoś jej nie zabierze. Wieczorem przypomni jeszcze raz.',e:'„Paczka leży przy furtce od 14:20” – i zdjęcie.',ru:'Камера заметит оставленную посылку и напомнит о ней.',g:['AI lokalnie']},
+  {id:'opis',i:'tv',t:'Krótkie podsumowanie dnia z kamer',tr:'Краткая сводка дня с камер',b:'Zamiast przeglądać godziny nagrań dostajesz kilka zdań i najważniejsze klipy: kto przyszedł, kiedy przyjechał kurier, czy działo się coś nietypowego.',e:'Wieczorem: „3 wizyty, 1 kurier o 11:05, nic niepokojącego”.',ru:'Вместо часов записи — несколько предложений и важные клипы за день.',g:['AI','oprogramowanie']}
+ ]},
+ {id:'bezp',n:'Bezpieczeństwo, które działa samo',r:'Безопасность, которая работает сама',d:'Czujniki, które nie tylko alarmują, ale same podejmują działanie, zanim zdążysz zareagować.',o:[
+  {id:'zalanie',i:'drop',t:'Stop zalaniu',tr:'Защита от протечки',b:'Małe czujniki na podłodze w kotłowni, łazienkach i pod zmywarką wykrywają wodę w kilka sekund. Napęd na głównym zaworze sam zamyka wodę, nawet gdy jesteś na urlopie.',e:'Pęka wężyk pod pralką: po 5 sekundach woda zakręcona, telefon wysyła alarm.',ru:'Датчик обнаружит воду, и кран сам перекроет воду в доме.',g:['Zigbee','montaż hydraulika']},
+  {id:'dym',i:'smoke',t:'Pożar lub czad: dom pomaga uciekać',tr:'Пожар или угарный газ: дом помогает эвакуироваться',b:'Gdy czujka wykryje dym lub czad, dom nie tylko piszczy. Zapala wszystkie światła na 100%, podnosi rolety (drogi ucieczki), wyłącza wentylację i powiadamia wszystkich domowników.',e:'Czad w kotłowni w nocy: syrena, wszędzie jasno, rolety w górę, SMS do rodziny.',ru:'Включит весь свет, поднимет рольставни, выключит вентиляцию и оповестит всех.',g:['Zigbee','bezprzewodowe']},
+  {id:'burza',i:'storm',t:'Ostrzeżenie przed burzą i wichurą',tr:'Предупреждение о буре',b:'Dom śledzi ostrzeżenia meteorologiczne dla Twojej okolicy. Przed wichurą podnosi rolety, żeby ich nie uszkodził wiatr, i przypomina o zamknięciu okien oraz schowaniu mebli ogrodowych.',e:'„Wieczorem wichura do 90 km/h. Otwarte jest okno w pokoju 3.”',ru:'Перед бурей дом поднимет рольставни и напомнит закрыть окна.',g:['oprogramowanie']},
+  {id:'goscie',i:'qr',t:'Tryb gościa',tr:'Гостевой режим',b:'Goście łączą się z osobnym Wi-Fi przez kod QR wyświetlony na tablecie. Mają dostęp do świateł w swoim pokoju, ale nie do kamer ani ustawień. Opcjonalnie dostają kod do zamka ważny tylko na czas wizyty.',e:'Przyjeżdża rodzina na weekend: kod QR na tablecie, kod do drzwi ważny do niedzieli.',ru:'Гости подключаются к отдельному Wi-Fi по QR-коду и получают временный код от двери.',g:['oprogramowanie']},
+  {id:'zamek',i:'lock',t:'Zamek na odcisk palca',tr:'Замок по отпечатку пальца',b:'Drzwi otwierasz palcem, kodem lub telefonem. Klucze przestają być potrzebne, a w historii widać, kto i kiedy wszedł. Dzieci nie zgubią klucza.',e:'Dziecko wraca ze szkoły i otwiera drzwi palcem, a Ty dostajesz informację, że jest w domu.',ru:'Дверь открывается пальцем, кодом или телефоном; видно, кто и когда пришёл.',g:['Zigbee / Wi-Fi']}
+ ]},
+ {id:'komfort',n:'Zdrowie i komfort',r:'Здоровье и комфорт',d:'Rzeczy, których nie widać, ale czuć: lepszy sen, świeże powietrze, właściwe światło.',o:[
+  {id:'rytm',i:'sun',t:'Światło zgodne z porą dnia',tr:'Свет по времени суток',b:'Lampy same zmieniają barwę i jasność w ciągu dnia: rano chłodne i jasne, wieczorem ciepłe i przygaszone. To pomaga się obudzić rano i łatwiej zasnąć wieczorem.',e:'O 21:00 światło w domu robi się ciepłe i spokojniejsze, bez żadnego klikania.',ru:'Свет меняет цвет в течение дня: утром бодрящий, вечером тёплый для лучшего сна.',g:['żarówki / taśmy LED']},
+  {id:'budzik',i:'bed',t:'Budzik świetlny i tryb nocny',tr:'Световой будильник и ночной режим',b:'Rano rolety w sypialni podnoszą się powoli, a światło jaśnieje jak wschód słońca. Wieczorem czujnik w łóżku wie, że się położyłeś: gasi dom, zamyka rolety i włącza tryb nocny.',e:'Kładziesz się: cały dom gaśnie sam, a w korytarzu zostaje słabe światło nocne.',ru:'Утром рольставни медленно поднимаются, а вечером дом сам «засыпает» вместе с вами.',g:['Zigbee','rolety']},
+  {id:'lazienka',i:'fan',t:'Mądra łazienka',tr:'Умная ванная',b:'Wentylator włącza się sam przy wysokiej wilgotności po prysznicu i wyłącza, gdy powietrze jest suche. Grzejnik na ręczniki nagrzewa się na godzinę przed porannym wstawaniem.',e:'Po prysznicu lustro szybko odparowuje, a ręcznik o 6:30 jest ciepły.',ru:'Вентилятор включается сам после душа, а полотенце утром уже тёплое.',g:['w puszce','czujnik wilgotności']},
+  {id:'powietrze',i:'therm',t:'Świeże powietrze w sypialniach',tr:'Свежий воздух в спальнях',b:'Czujnik CO₂ mierzy jakość powietrza. Gdy jest duszno, dom zwiększa wentylację albo przypomina, żeby otworzyć okno. Okno otwarte zimą? Ogrzewanie w tym pokoju samo się przykręca.',e:'Rano: „W sypialni było duszno w nocy. Zostawić dziś uchylone okno?”',ru:'Датчик CO₂ подскажет, когда проветрить, а при открытом окне отопление само убавится.',g:['Zigbee / Wi-Fi']},
+  {id:'kino',i:'film',t:'Tryb kino jednym słowem',tr:'Режим кино одним словом',b:'Jedno polecenie lub przycisk: rolety w dół, światło przygasa do nastroju, włącza się telewizor i dźwięk. Pauza w filmie lekko rozjaśnia pokój.',e:'„Włącz kino”: salon zamienia się w małą salę kinową w 3 sekundy.',ru:'Одна команда: рольставни вниз, свет приглушён, телевизор включён.',g:['oprogramowanie','TV']}
+ ]},
+ {id:'codzien',n:'Codzienne drobiazgi, które cieszą',r:'Повседневные мелочи, которые радуют',d:'Małe automatyzacje, za które domownicy najczęściej dziękują po kilku tygodniach.',o:[
+  {id:'smieci',i:'bin',t:'Przypomnienie o wywozie śmieci',tr:'Напоминание о вывозе мусора',b:'Dom zna harmonogram odbioru odpadów z gminy. Wieczór przed wywozem przypomina na tablecie i w telefonie, który pojemnik wystawić.',e:'Wtorek, 19:00: „Jutro plastik i papier. Wystaw żółty i niebieski kosz.”',ru:'Вечером перед вывозом дом напомнит, какой контейнер выставить.',g:['oprogramowanie']},
+  {id:'pralka',i:'washer',t:'Pralka i zmywarka dają znać',tr:'Стиральная машина сообщит, что закончила',b:'Gniazdko z pomiarem prądu rozpoznaje koniec prania. Powiadomienie przyjdzie tylko do osoby, która jest w domu, a jeśli nikt nie wyjmie prania, przypomni jeszcze raz.',e:'„Pranie skończone 40 minut temu” na głośniku w salonie.',ru:'Розетка с измерением поймёт, что стирка закончилась, и напомнит.',g:['Wi-Fi / Zigbee']},
+  {id:'raport',i:'sun',t:'Poranny raport',tr:'Утренняя сводка',b:'Rano tablet lub głośnik w kuchni podaje najważniejsze rzeczy: pogodę, czy będzie padać, ile zajmie dojazd, co jest dziś w kalendarzu.',e:'„Dzień dobry. Dziś 3°C, po południu deszcz. Weź parasol.”',ru:'Утром планшет или колонка расскажут погоду, пробки и планы на день.',g:['oprogramowanie']},
+  {id:'glos',i:'mic',t:'Asystent głosowy po polsku, bez chmury',tr:'Голосовой помощник без облака',b:'Mały głośnik z mikrofonem rozumie polecenia po polsku i działa lokalnie w domu. Nikt nie podsłuchuje rozmów, a polecenia działają także bez internetu.',e:'„Zasłoń rolety w salonie i włącz światło w kuchni”.',ru:'Голосовые команды на польском, обработка дома, без отправки в интернет.',g:['Wi-Fi','lokalnie']},
+  {id:'kostka',i:'cube',t:'Magiczna kostka i przyciski',tr:'Волшебный кубик и кнопки',b:'Bezprzewodowa kostka: obracasz ją, żeby ściemnić światło lub zmienić głośność, przewracasz, żeby włączyć scenę. Przyciski przyklejasz gdziekolwiek, np. przy łóżku albo na stoliku.',e:'Obrót kostki na stoliku: muzyka ciszej. Potrząśnięcie: następna piosenka.',ru:'Поворачиваете кубик — меняется яркость или громкость.',g:['Zigbee','bezprzewodowe']},
+  {id:'nfc',i:'nfc',t:'Naklejki NFC',tr:'NFC-наклейки',b:'Mała naklejka, do której przykładasz telefon, żeby coś uruchomić. Przy łóżku włącza tryb nocny, w aucie otwiera bramę, przy drzwiach włącza tryb „wychodzę”.',e:'Przykładasz telefon do naklejki przy drzwiach: dom gasi światła i zamyka rolety.',ru:'Приложите телефон к наклейке, и дом выполнит действие.',g:['oprogramowanie']},
+  {id:'plan',i:'plan',t:'Interaktywny plan domu na tablecie',tr:'Интерактивный план дома на планшете',b:'Na tablecie widać rzut Twojego domu. Świecące pokoje to te, w których pali się światło, okna świecą na czerwono, gdy są otwarte. Dotykasz pokoju i nim sterujesz.',e:'Jedno spojrzenie przed snem i od razu widać, że w garażu pali się światło.',ru:'На планшете план дома: видно, где горит свет и открыты окна.',g:['oprogramowanie']}
+ ]},
+ {id:'pies',n:'Pies w domu',r:'Собака дома',d:'Na planie jest brodzik dla psa przy wejściu, więc kilka pomysłów dla czworonoga.',o:[
+  {id:'pies-sam',i:'paw',t:'Pies sam w domu',tr:'Собака одна дома',b:'Alarm i kamery rozpoznają psa i nie podnoszą alarmu, gdy chodzi po domu. Możesz zajrzeć do niego przez kamerę, a gdy jest upał, dom pilnuje temperatury w pomieszczeniu, w którym zostaje.',e:'Lato: w holu robi się 28°C, więc klimatyzacja włącza się, a Ty dostajesz informację.',ru:'Сигнализация не сработает на собаку, а дом следит за температурой для неё.',g:['AI lokalnie','czujniki']},
+  {id:'pies-spacer',i:'paw',t:'Spacer i karmienie pod kontrolą',tr:'Прогулка и кормление под контролем',b:'Automatyczny karmnik podaje porcje o stałych godzinach, a dom zapisuje, czy pies był już na spacerze (np. po otwarciu furtki z psem). Domownicy nie dublują karmienia.',e:'„Burek był na spacerze o 7:10 i został nakarmiony o 7:30.”',ru:'Автокормушка и отметка прогулки: никто не покормит собаку дважды.',g:['Wi-Fi']}
+ ]},
+ {id:'energia',n:'Energia i ogród',r:'Энергия и сад',d:'Oszczędność, która dzieje się sama, i ogród, który dba o siebie.',o:[
+  {id:'energia',i:'bolt',t:'Gdzie ucieka prąd',tr:'Куда уходит электричество',b:'Licznik w rozdzielnicy pokazuje zużycie całego domu na bieżąco, a wykresy pokazują, co pobiera najwięcej. Dom może przesuwać pracę bojlera czy zmywarki na tańsze godziny albo na czas, gdy świeci słońce (przy fotowoltaice).',e:'Widzisz, że w nocy dom bierze 300 W, i znajdujesz winnego: stary zamrażalnik w garażu.',ru:'Видно, сколько потребляет дом и что тратит больше всего; техника работает в дешёвые часы.',g:['w rozdzielnicy']},
+  {id:'podlewanie',i:'plant',t:'Ogród podlewa się sam, ale z głową',tr:'Сад поливается сам, но с умом',b:'Zawory podlewania sprawdzają prognozę pogody i wilgotność gleby. Jeśli padało albo będzie padać, podlewanie jest pomijane.',e:'„Dziś w nocy padało 8 mm, podlewanie pominięte.”',ru:'Полив учитывает прогноз и влажность почвы: после дождя не включится.',g:['Zigbee / Wi-Fi']},
+  {id:'poczta',i:'mail',t:'Poczta przyszła',tr:'Пришла почта',b:'Czujnik w skrzynce na listy wysyła powiadomienie, gdy listonosz coś zostawi. Nie trzeba chodzić do furtki „na wszelki wypadek”.',e:'„W skrzynce jest list (10:42)”.',ru:'Датчик в почтовом ящике сообщит, что пришло письмо.',g:['Zigbee','bezprzewodowe']}
+ ]}
+];
+const $=i=>document.getElementById(i);
+$('nav').innerHTML=C.map(c=>`<a href="#${c.id}">${c.n}</a>`).join('');
+$('list').innerHTML=C.map(c=>`<section id="${c.id}"><h2>${c.n}</h2><p class="ru">${c.r}</p><p class="d">${c.d}</p><div class="grid">${c.o.map(o=>`<article class="card"><h3>${o.t}</h3><p class="tr ru">${o.tr}</p><p>${o.b}</p><p class="ex"><b>W praktyce:</b> ${o.e}</p><p class="ru">${o.ru}</p></article>`).join('')}</div></section>`).join('');
+}
+</script>
+</body>
+</html>
